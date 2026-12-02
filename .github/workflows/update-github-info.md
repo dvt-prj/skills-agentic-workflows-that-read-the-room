@@ -18,6 +18,7 @@ network:
   allowed:
     - github.blog
     - github.com
+    - awesome-copilot.github.com
 engine:
   id: copilot
   copilot-sdk: true
@@ -31,12 +32,13 @@ safe-outputs:
 
 # Update GitHub Info
 
-Read `notes/mona-notes.md` and `site/content/github-info.md`. Fetch:
+Read `notes/mona-notes.md` and `site/content/github-info.md`. Fetch these sources:
 
 - https://github.blog/latest/
 - https://github.blog/changelog/
+- https://awesome-copilot.github.com/workflows/
 
-Use the latest relevant items from these sources to identify verified updates that help developers learn GitHub faster. Follow Mona's editorial guidance: keep summaries short and practical, and include a link to the source for every update derived from the GitHub Blog or Changelog.
+Use the latest relevant items from these sources to identify verified updates that help developers learn GitHub faster. Follow Mona's editorial guidance: keep summaries short and practical, and include a link to the source for every update derived from these sources.
 
 Edit only `site/content/github-info.md`. Preserve its existing structure and themes, and do not add claims that the fetched sources do not support. Check for an existing open pull request from this workflow before proposing another, so you do not create a duplicate while Mona is reviewing an earlier update.
 
