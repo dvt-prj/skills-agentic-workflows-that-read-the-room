@@ -22,6 +22,12 @@ network:
 engine:
   id: copilot
   copilot-sdk: true
+  fallback-models:
+    - copilot/gpt-5.5
+  harness:
+    initial-delay-ms: 10000
+    backoff-multiplier: 2
+    max-delay-ms: 60000
 safe-outputs:
   create-pull-request:
     title-prefix: "[GitHub Info] "
@@ -43,3 +49,5 @@ Use the latest relevant items from these sources to identify verified updates th
 Edit only `site/content/github-info.md`. Preserve its existing structure and themes, and do not add claims that the fetched sources do not support. Check for an existing open pull request from this workflow before proposing another, so you do not create a duplicate while Mona is reviewing an earlier update.
 
 If there is a useful, verified change and no existing reviewable pull request, create one ready for Mona to review using the configured safe output. Summarize the changes and link their sources in the pull request description. Do not write directly to the repository or main branch. If the required files or sources are unavailable, use `report_incomplete` with a brief reason. If there is no useful update or an earlier pull request is still awaiting review, call `noop` with a brief reason.
+
+If a model-provider or source request fails and prevents completing the check, use `report_incomplete` with a concise failure reason; do not report `noop` as though there were no useful updates.
