@@ -50,4 +50,4 @@ Edit only `site/content/github-info.md`. Preserve its existing structure and the
 
 If there is a useful, verified change and no existing reviewable pull request, create one ready for Mona to review using the configured safe output. Summarize the changes and link their sources in the pull request description. Do not write directly to the repository or main branch. If the required files or sources are unavailable, use `report_incomplete` with a brief reason. If there is no useful update or an earlier pull request is still awaiting review, call `noop` with a brief reason.
 
-If a model-provider or source request fails and prevents completing the check, use `report_incomplete` with a concise failure reason; do not report `noop` as though there were no useful updates.
+If a model-provider or source request fails and prevents completing the check, use `report_incomplete` and identify the failing dependency, observed error or HTTP status, and whether retries were exhausted when known. Do not guess missing details or report `noop` as though there were no useful updates.
