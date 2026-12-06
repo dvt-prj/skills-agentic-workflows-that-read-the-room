@@ -22,8 +22,6 @@ network:
 engine:
   id: copilot
   copilot-sdk: true
-  fallback-models:
-    - copilot/gpt-5.5
   harness:
     initial-delay-ms: 10000
     backoff-multiplier: 2
